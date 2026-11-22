@@ -330,8 +330,7 @@ function setupTracks() {
   document.querySelectorAll(".track").forEach(track => {
     const btn = el("button", "play");
     btn.type = "button";
-    btn.innerHTML = PLAY;
-    btn.setAttribute("aria-label", "Play " + track.dataset.name);
+    setIcon(btn, true, track.dataset.name);
     const mid = el("div");
     const bar = el("div", "bar");
     bar.append(el("span"));
@@ -339,14 +338,18 @@ function setupTracks() {
     track.append(btn, mid, el("span", "t", ""));
 
     btn.addEventListener("click", () => {
-      if (current === track) {
-        audio.paused ? audio.play() : audio.pause();
+      if (current === track && !audio.paused) {
+        audio.pause();
+        setIcon(btn, true, track.dataset.name);  // show it straight away
         return;
       }
-      if (current) resetTrack(current);
-      current = track;
-      audio.src = track.dataset.src;
-      audio.play();
+      if (current !== track) {
+        if (current) resetTrack(current);
+        current = track;
+        audio.src = track.dataset.src;
+      }
+      setIcon(btn, false, track.dataset.name);
+      audio.play().catch(() => {});  // a pause before it starts is fine
     });
     bar.addEventListener("click", e => {
       if (current !== track || !audio.duration) return;
@@ -355,19 +358,27 @@ function setupTracks() {
     });
   });
 
+  // Only swap the icon when play/pause actually changes. Rebuilding it on every time update
+  // (4 times a second) swapped the icon out from under a finger, so phones dropped the tap.
   const sync = () => {
     if (!current) return;
-    const btn = current.querySelector("button");
-    btn.innerHTML = audio.paused ? PLAY : PAUSE;
-    btn.setAttribute("aria-label", (audio.paused ? "Play " : "Pause ") + current.dataset.name);
+    setIcon(current.querySelector("button"), audio.paused, current.dataset.name);
     current.querySelector(".bar span").style.width = audio.duration ? (100 * audio.currentTime / audio.duration) + "%" : "0";
     current.querySelector(".t").textContent = mmss(audio.currentTime);
   };
   ["play", "pause", "timeupdate", "ended"].forEach(ev => audio.addEventListener(ev, sync));
 }
 
+function setIcon(btn, paused, name) {
+  const want = paused ? "play" : "pause";
+  if (btn.dataset.icon === want) return;
+  btn.dataset.icon = want;
+  btn.innerHTML = paused ? PLAY : PAUSE;
+  btn.setAttribute("aria-label", (paused ? "Play " : "Pause ") + name);
+}
+
 function resetTrack(track) {
-  track.querySelector("button").innerHTML = PLAY;
+  setIcon(track.querySelector("button"), true, track.dataset.name);
   track.querySelector(".bar span").style.width = "0";
   track.querySelector(".t").textContent = "";
 }

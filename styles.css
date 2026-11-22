@@ -46,6 +46,9 @@ h2 { font-size: 3.5rem; line-height: .9; }
 .btn-orange:hover { background: #EE8752; color: var(--ink); }
 .btn-ghost { border-color: var(--paper); color: var(--paper); }
 .btn-ghost:hover { background: var(--paper); color: var(--ink); }
+/* A drawn triangle, not the ▶ character: iPhones turn that into a blue emoji */
+.btn-reel { gap: 12px; }
+.btn-reel svg { width: .8em; height: .8em; fill: currentColor; flex: none; }
 
 /* ---------- Masthead ---------- */
 .masthead {
@@ -329,7 +332,7 @@ h2 { font-size: 3.5rem; line-height: .9; }
 .about h2 { font-size: 4rem; margin-bottom: 14px; }
 .about p { margin: 0 0 14px; }
 .bold-link { font-weight: 800; }
-.listen { flex: 1 1 420px; padding: 40px 0 40px 24px; border-left: 1.5px solid var(--ink); }
+.listen { flex: 1 1 420px; min-width: 0; padding: 40px 0 40px 24px; border-left: 1.5px solid var(--ink); }
 .listen h2 { font-size: 4rem; margin-bottom: 20px; }
 .album { display: flex; gap: 16px; align-items: flex-start; }
 .album + .album { margin-top: 24px; }
@@ -353,8 +356,9 @@ h2 { font-size: 3.5rem; line-height: .9; }
   cursor: pointer;
   padding: 0;
 }
-.track button.play:hover { background: var(--ink); color: var(--paper); }
-.track button.play svg { width: 14px; height: 14px; fill: currentColor; }
+@media (hover: hover) { .track button.play:hover { background: var(--ink); color: var(--paper); } }
+.track button.play { touch-action: manipulation; }
+.track button.play svg { width: 14px; height: 14px; fill: currentColor; pointer-events: none; }
 .track > div { flex: 1; min-width: 0; }
 .track .name { font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .track .bar { height: 4px; background: rgba(27, 24, 22, .15); cursor: pointer; margin-top: 3px; }
@@ -444,8 +448,6 @@ footer a { font-weight: 800; }
   .masthead nav a { font-size: 1rem; }
   .masthead nav .nav-book { min-height: 40px; padding: 0 10px; }
   .band-photo { width: calc(100% + 36px); margin: -12px -18px -10px; height: 400px; }
-  .cta { flex-direction: column; }
-  .cta .btn { width: 100%; }
   .next-card { box-shadow: 6px 6px 0 var(--orange); width: calc(100% - 6px); }
   .nc-date { font-size: 4rem; }
   .gigs-title { gap: 4px; }
@@ -459,4 +461,8 @@ footer a { font-weight: 800; }
   .book { margin: 28px -18px 0; padding: 40px 18px; }
   .cal-day { min-height: 52px; padding: 3px; }
   .cal-day .venue { display: none; }
+  /* No room for venue names, so gig days are filled in black (the chosen one orange) */
+  .cal-day.has-gig { background: var(--ink); color: var(--paper); align-items: center; justify-content: center; }
+  .cal-day.has-gig .num { font: 1.35rem/1 var(--head); color: inherit; }
+  .cal-day.has-gig.selected { background: var(--orange); color: var(--ink); border-color: var(--ink); }
 }

@@ -90,7 +90,12 @@ changes on its own).
   "▶ Watch the reel" as its last thing (he removed the "Check a date" button there; "Book a date" in the menu and the
   About link still go to booking). The reel is **not a pop-up** (he asked for something classier): it opens a strip
   (`<section id="reel">`) right under the band in the same stage colour, video + a plain ✕ + "More videos on YouTube";
-  ✕ or Esc closes it. YouTube loads only when it opens.
+  ✕ or Esc closes it. YouTube loads only when it opens. The button's ▶ is a drawn SVG (iPhones turn the ▶ character
+  into a blue emoji) and on phones it keeps its desktop size, not full width (David, 2026-11-21).
+- **Phone calendar (2026-11-21):** venue names don't fit under 560px, so gig days are filled black (the chosen day
+  orange) so the playing days stand out.
+- **Song players:** the play/pause icon is only rebuilt when play/pause changes (`setIcon`); rebuilding it on every
+  time update swapped it out from under a finger and iPhones dropped the pause tap (David, 2026-11-21).
 - **Closing the gig list:** just an ✕ right beside the "Upcoming gigs" heading (he rejected labelled Close buttons),
   plus Esc; closing scrolls back to the next-show card. The About photo is shown black and white by a CSS filter
   (David loves it).
