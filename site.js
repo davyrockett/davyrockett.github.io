@@ -421,7 +421,35 @@ function setupReel() {
   strip.querySelector(".reel-close").addEventListener("click", closeReel);
 }
 
+/* ---------- Refresh button inside the app suite ----------
+   Opened from the Apps app (www.davyrockett.com/apps, a Home Screen app) there's no browser bar, so no way to
+   reload. This puts a round ↻ button, styled like suite.js's "All apps" button, just above it (David, 2026-11-21).
+   Only there: in a normal browser the browser's own reload does the job. */
+function setupRefresh() {
+  let fromSuite = false;
+  try {
+    fromSuite = sessionStorage.getItem("davyrockett-suite") === "1" || localStorage.getItem("davyrockett-suite") === "1";
+  } catch (e) { /* blocked */ }
+  const standalone = matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+  if (!fromSuite || !standalone) return;
+  const b = document.createElement("button");
+  b.type = "button";
+  b.id = "suite-refresh";
+  b.setAttribute("aria-label", "Refresh the page");
+  b.title = "Refresh";
+  b.innerHTML = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12a8 8 0 1 1-2.34-5.66"/>' +
+    '<path d="M20 4v5h-5"/></svg>';
+  b.addEventListener("click", () => {
+    b.disabled = true;
+    b.style.opacity = ".5";
+    location.reload();
+  });
+  document.body.append(b);
+}
+
 setupViewSwitch();
+setupRefresh();
 loadGigs();
 setupTracks();
 setupReel();

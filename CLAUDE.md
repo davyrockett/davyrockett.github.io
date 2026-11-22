@@ -138,6 +138,9 @@ changes on its own).
   The suite's first tile is **Website** (same icon as the suite: the outline figure). The site's own
   pages load `suite.js` (copy of `Claude Apps/tools/suite.js`) so the "All apps" button shows there too when
   opened from the suite (no browser back button inside the installed suite).
+  The home page also adds its own round **↻ refresh button** just above "All apps" (`setupRefresh` in site.js,
+  `#suite-refresh`), only when opened from the suite *and* running as the Home Screen app (no browser reload button
+  there; David, 2026-11-21). It's website-only, not in the shared suite.js.
 - **`tv/`: the one TV address (www.davyrockett.com/tv, 2026-10-30, David's request).** The TV's browser opens it once;
   the **📺 TV** switch on the Apps screen (`#tv-toggle`, launcher.js) sets `localStorage['davyrockett-tv'] = '1'` for
   that device, and then every app's `suite.js` loads `/tv/mirror.js`. David: "don't overcomplicate… have the tv mirror
