@@ -15,7 +15,7 @@ const APPS = [
   ['rundown', 'Rundown'], ['first-frets', 'First Frets'], ['page-fright', 'Page Fright'], ['lip-service', 'Lip Service'],
   ['jam-session', 'Jam Session'], ['memory-lane', 'Memory Lane'], ['song-party', 'Song Party'], ['session-notes', 'Session Notes'], ['sos-band-editor', 'SOS Band Editor'],
   ['sos-band', 'SOS Band'], ['ge150-presets', 'GE150 Presets'], ['health-log', 'Health Log'], ['z4-log', 'Z4 Log'],
-  ['call-time', 'Call Time'], ['launch-control', 'Launch Control'], ['off-book', 'Off Book'],
+  ['call-time', 'Call Time'], ['launch-control', 'Launch Control'], ['off-book', 'Off Book'], ['brain-dump', 'Brain Dump'],
 ];
 
 // Where each syncing app keeps its key (and which data repo it uses). Values are stored exactly as each
@@ -33,6 +33,7 @@ const SYNCED = [
   { name: 'Call Time', repo: 'call-time-data', token: 'ct.sync-token', last: 'ct.sync-last' },
   { name: 'Launch Control', repo: 'launch-control-data', token: 'lc.sync-token', last: 'lc.sync-last' },
   { name: 'Off Book', repo: 'off-book-data', token: 'ob.sync-token', last: 'ob.sync-last' },
+  { name: 'Brain Dump', repo: 'brain-dump-data', token: 'bd.sync-token', last: 'bd.sync-last' },
 ];
 
 const $ = (id) => document.getElementById(id);
@@ -151,7 +152,7 @@ const CACHE_PREFIX = {
   rundown: 'rundown-v', 'first-frets': 'firstfrets-v', 'page-fright': 'pagefright-v', 'lip-service': 'lipservice-v',
   'jam-session': 'jamsession-v', 'memory-lane': 'memory-lane-v', 'song-party': 'song-party-v', 'session-notes': 'sessionnotes-v', 'sos-band-editor': 'sos-band-editor-v',
   'sos-band': 'sos-band-v', 'ge150-presets': 'presets-v', 'health-log': 'healthlog-v', 'z4-log': 'z4log-v', 'call-time': 'calltime-v',
-  'launch-control': 'launchcontrol-v', 'off-book': 'offbook-v',
+  'launch-control': 'launchcontrol-v', 'off-book': 'offbook-v', 'brain-dump': 'braindump-v',
 };
 
 // Version numbers saved on this device for one app (oldest first). With an update waiting there are two.
