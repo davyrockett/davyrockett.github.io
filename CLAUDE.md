@@ -107,7 +107,11 @@ changes on its own).
   `sw.js`, `icons/` made from the outline figure) that opens every app in one window. `launcher.js`: sets
   `sessionStorage['davyrockett-suite']` so apps show their "All apps" button (`suite.js`), a "Make everything work
   offline" button (registers each app's own `sw.js`), and one access key saved into every syncing app's own storage
-  keys (`SYNCED` list; checked against each data repo first). The icons sit in four labelled groups (David, 2026-10-27): **gigs** (Website first, SOS Editor, SOS Band,
+  keys (`SYNCED` list; checked against each data repo first). `apps/sw.js` opens from the saved copy first (page,
+  styles, script, icons, Google Fonts) and looks for a newer page in the background, saving it only together with
+  the exact `?v=` styles/script it names; launcher.js reloads if that arrives within 10 s of opening, otherwise
+  Settings → Updates shows "update ready" (David, 2026-12-16: "taking so long to open" — it used to wait for the
+  internet first, so a weak signal meant a blank screen). Keep it that way; bump `CACHE` on every sw.js change. The icons sit in four labelled groups (David, 2026-10-27): **gigs** (Website first, SOS Editor, SOS Band,
   GE150 Presets), **practice** (Page Fright, Lip Service), **students & clients** (First Frets, Jam Session,
   Memory Lane, Song Party), **personal** (Health Log, Z4 Log). On screens 900px+ wide the groups stay four
   across in a left column and the cards below move to their right (David, 2026-10-27; `apps.css`). Add each new app to the right group, `APPS` in launcher.js

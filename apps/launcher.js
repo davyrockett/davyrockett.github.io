@@ -57,6 +57,40 @@ try {
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 
+/* ---------- This screen's own updates ----------
+   It opens from the saved copy at once and sw.js looks for a newer one in the background (2026-12-16; it used to
+   wait for the internet first). When a newer one has been saved: just opened → reload quietly; otherwise it shows
+   as "update ready" under Settings → Updates and is used the next time the screen opens. */
+let frontSince = Date.now();
+let newPageSaved = false;
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.addEventListener('message', (e) => {
+    if (!e.data || e.data.type !== 'apps-updated') return;
+    if (Date.now() - frontSince < 10000 && !sheet.open) { location.reload(); return; }
+    newPageSaved = true;
+    updateState.apps = { status: 'ready' };
+    if (sheet.open) renderUpdates();
+  });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) return;
+    frontSince = Date.now();
+    const sw = navigator.serviceWorker.controller;
+    if (sw) sw.postMessage('check');
+  });
+}
+
+// Asks sw.js to look for a newer page now; resolves true when one was saved.
+function askForPage() {
+  const sw = 'serviceWorker' in navigator && navigator.serviceWorker.controller;
+  if (!sw) return Promise.resolve(false);
+  return new Promise((resolve) => {
+    const ch = new MessageChannel();
+    ch.port1.onmessage = (e) => resolve(Boolean(e.data));
+    sw.postMessage('check', [ch.port2]);
+    setTimeout(() => resolve(false), 30000);
+  });
+}
+
 /* ---------- 📺 TV ----------
    On: every app opened on this device shows on www.davyrockett.com/tv (each app's suite.js loads /tv/mirror.js).
    This screen itself isn't shown: the TV rests while David is here. */
@@ -214,8 +248,11 @@ async function checkOne(slug) {
     if (reg.installing) await waitInstalled(reg.installing);
     const after = await savedVersions('davyrockett-apps-v');
     const newer = after[after.length - 1] > (before[before.length - 1] || 0);
-    // This screen switches to a new version by itself; reloading shows it.
+    // A newer page (every publish) is saved in the background; a new sw.js also brings one. Reloading shows it.
+    if (await askForPage()) newPageSaved = true;
+    const newPage = newPageSaved;
     updateState.apps = newer ? { status: 'ready', from: before[before.length - 1], to: after[after.length - 1] }
+      : newPage ? { status: 'ready' }
       : { status: 'current', to: after[after.length - 1] };
     return;
   }
