@@ -112,7 +112,7 @@ changes on its own).
   the exact `?v=` styles/script it names; launcher.js reloads if that arrives within 10 s of opening, otherwise
   Settings → Updates shows "update ready" (David, 2026-12-16: "taking so long to open" — it used to wait for the
   internet first, so a weak signal meant a blank screen). Keep it that way; bump `CACHE` on every sw.js change. The icons sit in four labelled groups (David, 2026-10-27): **gigs** (Website first, SOS Editor, SOS Band,
-  GE150 Presets), **practice** (Page Fright, Lip Service), **students & clients** (First Frets, First Beats, Jam Session,
+  GE150 Presets), **practice** (Page Fright, Lip Service), **students & clients** (First Frets, First Beats, First Keys, Jam Session,
   Memory Lane, Song Party), **personal** (Health Log, Z4 Log). On screens 900px+ wide the groups stay four
   across in a left column and the cards below move to their right (David, 2026-10-27; `apps.css`). Add each new app to the right group, `APPS` in launcher.js
   and `APPS` in apps/sw.js.

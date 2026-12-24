@@ -12,7 +12,7 @@
 
 const OWNER = 'davyrockett';
 const APPS = [
-  ['rundown', 'Rundown'], ['first-frets', 'First Frets'], ['first-beats', 'First Beats'], ['page-fright', 'Page Fright'], ['lip-service', 'Lip Service'],
+  ['rundown', 'Rundown'], ['first-frets', 'First Frets'], ['first-beats', 'First Beats'], ['first-keys', 'First Keys'], ['page-fright', 'Page Fright'], ['lip-service', 'Lip Service'],
   ['jam-session', 'Jam Session'], ['memory-lane', 'Memory Lane'], ['song-party', 'Song Party'], ['session-notes', 'Session Notes'], ['sos-band-editor', 'SOS Band Editor'],
   ['sos-band', 'SOS Band'], ['ge150-presets', 'GE150 Presets'], ['health-log', 'Health Log'], ['z4-log', 'Z4 Log'],
   ['call-time', 'Call Time'], ['launch-control', 'Launch Control'], ['off-book', 'Off Book'], ['brain-dump', 'Brain Dump'],
@@ -183,7 +183,7 @@ $('offline-btn').addEventListener('click', async () => {
 
 // Each app's saved copy is named "<prefix><version>" (see each app's sw.js).
 const CACHE_PREFIX = {
-  rundown: 'rundown-v', 'first-frets': 'firstfrets-v', 'first-beats': 'firstbeats-v', 'page-fright': 'pagefright-v', 'lip-service': 'lipservice-v',
+  rundown: 'rundown-v', 'first-frets': 'firstfrets-v', 'first-beats': 'firstbeats-v', 'first-keys': 'firstkeys-v', 'page-fright': 'pagefright-v', 'lip-service': 'lipservice-v',
   'jam-session': 'jamsession-v', 'memory-lane': 'memory-lane-v', 'song-party': 'song-party-v', 'session-notes': 'sessionnotes-v', 'sos-band-editor': 'sos-band-editor-v',
   'sos-band': 'sos-band-v', 'ge150-presets': 'presets-v', 'health-log': 'healthlog-v', 'z4-log': 'z4log-v', 'call-time': 'calltime-v',
   'launch-control': 'launchcontrol-v', 'off-book': 'offbook-v', 'brain-dump': 'braindump-v',

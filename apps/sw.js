@@ -6,8 +6,8 @@
 // blank for many seconds (David: "taking so long to open").
 // A newer page is saved only together with the exact styles and script it names (launcher.js?v=<commit>), so the
 // page and its script always match; then the open screen is told (launcher.js reloads if it was just opened).
-const CACHE = 'davyrockett-apps-v34';
-const APPS = ['rundown', 'first-frets', 'first-beats', 'page-fright', 'lip-service', 'jam-session', 'memory-lane', 'song-party', 'session-notes',
+const CACHE = 'davyrockett-apps-v35';
+const APPS = ['rundown', 'first-frets', 'first-beats', 'first-keys', 'page-fright', 'lip-service', 'jam-session', 'memory-lane', 'song-party', 'session-notes',
   'sos-band-editor', 'sos-band', 'ge150-presets', 'health-log', 'z4-log', 'call-time', 'launch-control', 'off-book', 'brain-dump'];
 const STATIC = [
   './manifest.webmanifest',
